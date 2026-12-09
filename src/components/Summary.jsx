@@ -3,13 +3,20 @@ function Summary({ bill, tip, people }) {
   const tipPercentage = Number(tip);
   const numberOfPeople = Number(people);
 
+  if (bill === "") {
+    return null;
+  }
+
   if (
-    bill === "" ||
     billAmount < 0 ||
     tipPercentage < 0 ||
     numberOfPeople < 1
   ) {
-    return <p>Please enter valid values.</p>;
+    return (
+      <p className="error">
+        Please enter valid values.
+      </p>
+    );
   }
 
   const tipAmount = (billAmount * tipPercentage) / 100;
